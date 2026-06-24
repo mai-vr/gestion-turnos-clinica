@@ -8,7 +8,13 @@ import { appointments } from "../services/appointments.js"
 const bookAppointment = (doctorSelected, patientDateInput) => {
     // Se pasan como parámetros al médico seleccionado y el horario ingresado por el usuario.
     const date = new Date(patientDateInput)
-
+    if (isNaN(date.getTime())) {
+        return `
+    -----------------------------
+    -  Fecha inválida ingresada -
+    -----------------------------
+    `
+    }
     // Validar horario de atención
     const dayOfWeek = date.getDay();
     const time = date.toTimeString().slice(0, 5);
